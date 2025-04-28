@@ -1,5 +1,5 @@
-import{cart} from '..data/cart.js';  // import is used to import all the variables we are using from another file.
-import{products} from '..data/products.js';
+import{cart, addToCart} from '../data/cart.js';  // import is used to import all the variables we are using from another file.
+import{products} from '../data/products.js';
 
 let productsHTML = ' ';
 products.forEach((products)=>{
@@ -54,6 +54,14 @@ products.forEach((products)=>{
         </div>`
       });
 
+      function updateQuantity(){
+          let cartQuantity =0;
+          cart.forEach(cartItem =>{
+          cartQuantity += cartItem.quantity;
+          });
+          document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+      };
+
       document.querySelector('.js-products-grid')
         .innerHTML = productsHTML;
       
@@ -62,27 +70,8 @@ products.forEach((products)=>{
           button.addEventListener('click', ()=>{
             const productId = button.dataset.productId;
 
-            let matchingItem;
-            cart.forEach(item =>{
-              if(productId === item.productId){
-                matchingItem = item;
-              }
-            }) ;
-            
-            if(matchingItem){
-              matchingItem.quantity += 1;
-            }else{
-              cart.push({
-                productId : productId,
-                quantity : 1
-              });
-            }
-
-            let cartQuantity =0;
-            cart.forEach(item =>{
-              cartQuantity += item.quantity;
-            });
-             document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+             addToCart(productId);
+             updateQuantity();
           });
 
         });
