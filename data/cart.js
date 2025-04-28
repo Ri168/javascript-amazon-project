@@ -1,1 +1,1 @@
-const cart =[];
+ export const cart =[]; // export is used to take the variables out from this file.
