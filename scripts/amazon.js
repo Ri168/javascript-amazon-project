@@ -1,4 +1,4 @@
-import{cart, addToCart} from '../data/cart.js';  // import is used to import all the variables we are using from another file.
+import{cart, addToCart, saveToStorage} from '../data/cart.js';  // import is used to import all the variables we are using from another file.
 import{products} from '../data/products.js';
 
 let productsHTML = ' ';
@@ -26,7 +26,7 @@ products.forEach((products)=>{
         </div>
 
         <div class="product-quantity-container">
-          <select>
+          <select class="js-quantity-selector-${products.id}">
             <option selected value="1">1</option>
             <option value="2">2</option>
             <option value="3">3</option>
@@ -53,13 +53,14 @@ products.forEach((products)=>{
         </button>
         </div>`
       });
-
+      
       function updateQuantity(){
-          let cartQuantity =0;
+          let cartQuantity = 0;
           cart.forEach(cartItem =>{
           cartQuantity += cartItem.quantity;
           });
           document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+          saveToStorage();
       };
 
       document.querySelector('.js-products-grid')
