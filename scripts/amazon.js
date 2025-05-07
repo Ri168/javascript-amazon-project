@@ -42,7 +42,7 @@ products.forEach((products)=>{
 
         <div class="product-spacer"></div>
 
-        <div class="added-to-cart">
+        <div class="added-to-cart js-added-message-${products.id}">
           <img src="images/icons/checkmark.png">
           Added
         </div>
@@ -69,10 +69,25 @@ products.forEach((products)=>{
       document.querySelectorAll('.js-add-to-cart')
         .forEach(button =>{
           button.addEventListener('click', ()=>{
-            const productId = button.dataset.productId;
+            // const productId = button.dataset.productId;
+            const {productId} = button.dataset;
 
              addToCart(productId);
              updateQuantity();
+             let addedMessageElem=document.querySelector(`.js-added-message-${productId}`);
+             addedMessageElem.classList.add('added-message');
+
+             let timeoutId;
+             timeoutId = setTimeout(()=>{
+              addedMessageElem.classList.remove('added-message');
+             },2000);
+             if(timeoutId){
+              clearTimeout(timeoutId);
+             }
+             timeoutId= setTimeout(()=>{
+              addedMessageElem.classList.remove('added-message');
+             },1000);
+             
           });
 
         });

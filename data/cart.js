@@ -25,7 +25,8 @@
           matchingItem.quantity += dropdownValue;
         }else{
           cart.push({
-            productId : productId,
+            productId,
+            // productId : productId,
             quantity : dropdownValue
           });
         }
