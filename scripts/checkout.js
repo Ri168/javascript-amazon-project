@@ -95,15 +95,28 @@ cart.forEach(cartItem => {
 });
 
 document.querySelector('.js-order-summary').innerHTML = cartSummaryHTML;
+
+function updateCartQuantity(){
+  let cartQuantity=0;
+  cart.forEach(cartItem =>{
+    cartQuantity += cartItem.quantity;
+  });
+  document.querySelector('.js-return-to-home-link').innerHTML= `${cartQuantity} items`;
+  
+}
+
+updateCartQuantity();
+
 document.querySelectorAll('.js-delete-link')
   .forEach(link =>{
     link.addEventListener('click', ()=>{
       const productId = link.dataset.productId;
       removeFromCart(productId);
-      console.log(cart);
-    
+
+      updateCartQuantity();
       const container =  document.querySelector(`.js-cart-item-container-${productId}`);
       console.log(container);
+
       container.remove();
     })
   })
