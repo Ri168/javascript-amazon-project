@@ -209,3 +209,14 @@
   margin-top: 11px;
   margin-bottom: 15px;
 }
+
+.quantity-input{
+  width: 30px;
+}
+.save-quantity-link, .quantity-input, .is-editing-quantity .update-quantity-link, .is-editing-quantity .item-quantity {
+  display: none;
+}
+
+.is-editing-quantity .quantity-input, .is-editing-quantity .save-quantity-link{
+  display: initial;
+}
