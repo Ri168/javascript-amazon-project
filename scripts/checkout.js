@@ -33,7 +33,7 @@ cart.forEach(cartItem => {
               $${formatCurrency(matchingProduct.priceCents)}
             </div>
             <div class="product-quantity">
-              <span class="item-quantity">
+              <span>
                 Quantity: <span class="quantity-label js-quantity-${matchingProduct.id}">${cartItem.quantity}</span>
               </span>
               <span class="update-quantity-link link-primary js-update-quantity-link" data-product-id="${matchingProduct.id}">
@@ -133,26 +133,36 @@ document.querySelectorAll('.js-delete-link')
     });
 
     document.querySelectorAll('.js-save-quantity-link').forEach(link=>{
-      link.addEventListener('click',()=>{
-        const productId= link.dataset.productId;
-        
-         
+      const productId= link.dataset.productId;
         //to take quantity from input box
-        const quantityInput= document.querySelector(`.js-quantity-input-${productId}`);
-        let newQuantity = quantityInput ? Number(quantityInput.value): 0;
+      const quantityInput= document.querySelector(`.js-quantity-input-${productId}`);
 
-        if(newQuantity<0 || newQuantity >= 1000){
-          alert('Quantity must be at least 0 and less than 1000');
-          return;
+      link.addEventListener('click',()=>{
+        handleUpdateQuantity(productId,quantityInput);
+        });
+      
+      quantityInput.addEventListener('keydown',(event)=>{
+        if(event.key==='Enter'){
+          handleUpdateQuantity(productId, quantityInput);
         }
-        updateQuantity(productId, newQuantity);
-        
-        const quantityLabel = document.querySelector(`.js-quantity-${productId}`);
-        quantityLabel.innerHTML = newQuantity;
-        updateCheckoutQuantity();
-
-        const container = document.querySelector(`.js-cart-item-container-${productId}`)
-        container.classList.remove('is-editing-quantity');
       });
-
     });
+
+    function handleUpdateQuantity(productId,quantityInput){
+      let newQuantity = quantityInput ? Number(quantityInput.value): 0;
+      if(newQuantity<0 || newQuantity >= 1000){
+        alert('Quantity must be at least 0 and less than 1000');
+        return;
+      }
+      //changing quantity of item in cart
+      updateQuantity(productId, newQuantity);
+
+      //changing qunatity of product in html using dom
+      const quantityLabel = document.querySelector(`.js-quantity-${productId}`);
+      quantityLabel.innerHTML = newQuantity;
+      updateCheckoutQuantity();
+
+      //removing added class when clicking save
+      const container = document.querySelector(`.js-cart-item-container-${productId}`)
+      container.classList.remove('is-editing-quantity');
+    }

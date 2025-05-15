@@ -213,7 +213,7 @@
 .quantity-input{
   width: 30px;
 }
-.save-quantity-link, .quantity-input, .is-editing-quantity .update-quantity-link, .is-editing-quantity .item-quantity {
+.save-quantity-link, .quantity-input, .is-editing-quantity .update-quantity-link, .is-editing-quantity .quantity-label {
   display: none;
 }
 
