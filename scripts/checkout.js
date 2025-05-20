@@ -1,7 +1,8 @@
 
-import{cart,removeFromCart, calculateCartQuantity, updateQuantity} from '../data/cart.js';
+import{cart,removeFromCart, calculateCartQuantity, updateQuantity} from '../data/cart.js'; // named export method
 import{products} from '../data/products.js';
 import{formatCurrency} from './utils/money.js';
+import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js'; // default export method to expoert external library.
 
 const today = dayjs();
 const deliveryDate = today.add(7, 'days');
