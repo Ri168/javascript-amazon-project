@@ -64,3 +64,14 @@ export let cart = JSON.parse(localStorage.getItem('cart')) || [{   // export is 
       matchingProduct.quantity= newQuantity;
       saveToStorage();
   }
+
+  export function updateDeliveryOption(productId, deliveryOptionId){
+   let matchingProduct;
+    cart.forEach(cartItem =>{
+      if(productId === cartItem.productId){
+        matchingProduct= cartItem;
+      }
+    });
+    matchingProduct.deliveryOptionId = deliveryOptionId;
+    saveToStorage();
+  }

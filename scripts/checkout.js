@@ -1,5 +1,5 @@
 
-import{cart,removeFromCart, calculateCartQuantity, updateQuantity} from '../data/cart.js'; // named export method
+import{cart,removeFromCart, calculateCartQuantity, updateQuantity, updateDeliveryOption} from '../data/cart.js'; // named export method
 import { deliveryOptions } from '../data/deliveryOptions.js';
 import{products} from '../data/products.js';
 import{formatCurrency} from './utils/money.js';
@@ -160,7 +160,8 @@ document.querySelectorAll('.js-delete-link')
 
 
        html += `
-            <div class="delivery-option">
+            <div class="delivery-option js-delivery-option"
+              data-product-id= "${matchingProduct.id}" data-delivery-option-id = "${deliveryOptions.id}">
                 <input type="radio"
                   ${isChecked}
                   class="delivery-option-input"
@@ -178,3 +179,12 @@ document.querySelectorAll('.js-delete-link')
       });
       return html;
     }
+
+    document.querySelectorAll('.js-delivery-option')
+        .forEach(elements =>{
+          elements.addEventListener('click',()=>{
+            let {productId,deliveryOptionId} = elements.dataset;
+            updateDeliveryOption(productId, deliveryOptionId);
+
+          });
+        })
