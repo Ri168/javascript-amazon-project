@@ -4,6 +4,7 @@ import {deliveryOptions,  getDeliveryOption } from '../../data/deliveryOptions.j
 import{products, getProduct} from '../../data/products.js';
 import{formatCurrency} from '../utils/money.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js'; // default export method to expoert external library.
+import { renderPaymentSummary } from './paymentSummary.js';
 
 export function renderOrderSummary(){
   let cartSummaryHTML = '';
@@ -15,7 +16,12 @@ export function renderOrderSummary(){
 
 
       let deliveryOptionId = cartItem.deliveryOptionId;
+
       const deliveryOption =  getDeliveryOption(deliveryOptionId);
+      
+      if (!deliveryOption) {
+          console.warn(`No delivery option found for id: ${deliveryOptionId}`);
+        }
       
       const today = dayjs();
       const deliveryDate = today.add(deliveryOption.deliveryTime,'day');
@@ -47,7 +53,7 @@ export function renderOrderSummary(){
                     Update
                   </span>
 
-                  <input class="quantity-input js-quantity-input-${matchingProduct.id}">
+                  <input class="quantity-input js-quantity-input-${matchingProduct.id}" data-product-id = "${matchingProduct.id}">
 
                   <span class="save-quantity-link link-primary js-save-quantity-link" data-product-id= "${matchingProduct.id}">Save</span>
 
@@ -88,6 +94,7 @@ export function renderOrderSummary(){
 
           container.remove();
           updateCheckoutQuantity();
+          renderPaymentSummary();
         })
       })
 
@@ -102,17 +109,22 @@ export function renderOrderSummary(){
         });
 
         document.querySelectorAll('.js-save-quantity-link').forEach(link=>{
-          const productId= link.dataset.productId;
-            //to take quantity from input box
-          const quantityInput= document.querySelector(`.js-quantity-input-${productId}`);
-
           link.addEventListener('click',()=>{
+            const productId= link.dataset.productId;
+            //to take quantity from input box
+            const quantityInput= document.querySelector(`.js-quantity-input-${productId}`);
             handleUpdateQuantity(productId,quantityInput);
+            renderPaymentSummary();
             });
-          
+        });
+        
+        //looping through each quantity input to add enter functionality.
+        document.querySelectorAll('.quantity-input').forEach((quantityInput)=>{
           quantityInput.addEventListener('keydown',(event)=>{
-            if(event.key==='Enter'){
+            const productId= quantityInput.dataset.productId;
+             if(event.key==='Enter'){
               handleUpdateQuantity(productId, quantityInput);
+              renderPaymentSummary();
             }
           });
         });
@@ -177,6 +189,7 @@ export function renderOrderSummary(){
                 let {productId,deliveryOptionId} = elements.dataset;
                 updateDeliveryOption(productId, deliveryOptionId);
                 renderOrderSummary(); //calling the same function to re- generating the html by replacing previous html (this technique is called recursion).
+                renderPaymentSummary();
 
               });
             });
