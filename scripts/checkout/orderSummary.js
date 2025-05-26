@@ -5,18 +5,17 @@ import{products, getProduct} from '../../data/products.js';
 import{formatCurrency} from '../utils/money.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js'; // default export method to expoert external library.
 import { renderPaymentSummary } from './paymentSummary.js';
+import { renderCheckoutHeader } from './checkoutHeader.js';
 
 export function renderOrderSummary(){
   let cartSummaryHTML = '';
 
     cart.forEach(cartItem => {
       const productId = cartItem.productId;
-
       const matchingProduct = getProduct(productId);
 
 
-      let deliveryOptionId = cartItem.deliveryOptionId;
-
+      const deliveryOptionId = cartItem.deliveryOptionId;
       const deliveryOption =  getDeliveryOption(deliveryOptionId);
       
       if (!deliveryOption) {
@@ -76,11 +75,12 @@ export function renderOrderSummary(){
 
     document.querySelector('.js-order-summary').innerHTML = cartSummaryHTML;
 
-    function updateCheckoutQuantity(){
-      const cartQuantity = calculateCartQuantity();
-      document.querySelector('.js-return-to-home-link').innerHTML= `${cartQuantity} items`;
-    }
-    updateCheckoutQuantity();
+    // function updateCheckoutQuantity(){
+    //   const cartQuantity = calculateCartQuantity();
+    //   document.querySelector('.js-return-to-home-link').innerHTML= `${cartQuantity} items`;
+    // }
+    // updateCheckoutQuantity();
+    renderCheckoutHeader();
       
 
     document.querySelectorAll('.js-delete-link')
@@ -89,11 +89,12 @@ export function renderOrderSummary(){
           const productId = link.dataset.productId;
           removeFromCart(productId);
 
-          const container =  document.querySelector(`.js-cart-item-container-${productId}`);
-          console.log(container);
+          // const container =  document.querySelector(`.js-cart-item-container-${productId}`);
+          // console.log(container);
 
-          container.remove();
-          updateCheckoutQuantity();
+          // container.remove();
+          renderCheckoutHeader;
+          renderOrderSummary();
           renderPaymentSummary();
         })
       })
@@ -115,6 +116,7 @@ export function renderOrderSummary(){
             const quantityInput= document.querySelector(`.js-quantity-input-${productId}`);
             handleUpdateQuantity(productId,quantityInput);
             renderPaymentSummary();
+            
             });
         });
         
@@ -141,7 +143,8 @@ export function renderOrderSummary(){
           //changing qunatity of product in html using dom
           const quantityLabel = document.querySelector(`.js-quantity-${productId}`);
           quantityLabel.innerHTML = newQuantity;
-          updateCheckoutQuantity();
+          // updateCheckoutQuantity();
+          renderCheckoutHeader();
 
           //removing added class when clicking save
           const container = document.querySelector(`.js-cart-item-container-${productId}`)
