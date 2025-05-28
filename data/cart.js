@@ -1,17 +1,22 @@
-export let cart = JSON.parse(localStorage.getItem('cart')) || [{   // export is used to take the variables out from this file.
-  productId : "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
-  quantity : 2,
-  deliveryOptionId : '1'
- },
- {
-  productId : "15b6fc6f-327a-4ec4-896f-486349e85a3d",
-  quantity : 2,
-  deliveryOptionId : '2'
- }]; 
+export let cart;
 
- export function saveToStorage(){
-  localStorage.setItem('cart',JSON.stringify(cart));
- }
+loadFromStorage();
+    export function loadFromStorage(){
+        cart = JSON.parse(localStorage.getItem('cart')) || [{   // export is used to take the variables out from this file.
+          productId : "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
+          quantity : 2,
+          deliveryOptionId : '1'
+        },
+        {
+          productId : "15b6fc6f-327a-4ec4-896f-486349e85a3d",
+          quantity : 2,
+          deliveryOptionId : '2'
+        }]; 
+      };
+
+    export function saveToStorage(){
+      localStorage.setItem('cart',JSON.stringify(cart));
+ };
 
  export function addToCart(productId){
   const quantitySelector = document.querySelector(`.js-quantity-selector-${productId}`);
@@ -29,7 +34,8 @@ export let cart = JSON.parse(localStorage.getItem('cart')) || [{   // export is 
           cart.push({
             productId,
             // productId : productId,
-            quantity : dropdownValue
+            quantity : dropdownValue,
+            deliveryOptionId: '1'
           });
         }
         saveToStorage();
