@@ -17,7 +17,6 @@ describe('test suite: addToCart',()=>{
      expect(localStorage.setItem).toHaveBeenCalledTimes(1);
      expect(cart[0].productId).toEqual('15b6fc6f-327a-4ec4-896f-486349e85a3d');
      expect(cart[0].quantity).toEqual(2);
-
   });
 
    it('add new product to the cart',()=>{
