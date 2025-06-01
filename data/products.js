@@ -1,3 +1,5 @@
+import{ formatCurrency} from '../scripts/utils/money.js';
+
 export function getProduct(productId){
   let matchingProduct;
    products.forEach(product => {
@@ -8,6 +10,33 @@ export function getProduct(productId){
 return matchingProduct;
 }
 
+//creating class to generate objects 
+class Products{
+  id;
+  image;
+  name;
+  rating;
+  priceCents;
+
+  //using constructor to create a setup code which has to be run by each object 
+  constructor(productDetails){
+    this.id= productDetails.id;
+    this.image= productDetails.image;
+    this.name= productDetails.name;
+    this.rating = productDetails.rating;
+    this.priceCents= productDetails.priceCents
+  };
+
+  getStarsUrl(){
+    return `images/ratings/rating-${this.rating.stars *10}.png`;
+  };
+  getPrice(){
+    return `$${formatCurrency(this.priceCents)}`;
+  }
+}
+
+// using array method to convert each object in an array to classes.
+//this map method creates a new array consisting of value returned by map method.
 export const products = [
   {
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
@@ -694,4 +723,8 @@ export const products = [
       "sunshade"
     ]
   }
-];
+].map((productDetails)=>{
+  //new keyword creates an object in class and give access to each property in class.
+   return new Products(productDetails);
+});
+// console.log(products);
