@@ -1,14 +1,14 @@
 class Cart{
-  cartItem ;
-  localStorageKey ;
+  cartItem ; //public property 
+  #localStorageKey ; //private property
 
   constructor(localStorageKey){
-    this.localStorageKey= localStorageKey;
-    this.loadFromStorage();
+    this.#localStorageKey= localStorageKey;
+    this.#loadFromStorage();
   }
 
-   loadFromStorage(){
-        this.cartItem = JSON.parse(localStorage.getItem(this.localStorageKey)) || [{ 
+   #loadFromStorage(){
+        this.cartItem = JSON.parse(localStorage.getItem(this.#localStorageKey)) || [{ 
           productId : "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
           quantity : 2,
           deliveryOptionId : '1'
@@ -21,30 +21,30 @@ class Cart{
       };
 
       saveToStorage(){
-      localStorage.setItem(this.localStorageKey,JSON.stringify(this.cartItem));
+         localStorage.setItem(this.#localStorageKey,JSON.stringify(this.cartItem));
       };
 
-         addToCart(productId){
-    const quantitySelector = document.querySelector(`.js-quantity-selector-${productId}`);
-    let dropdownValue = quantitySelector? Number(quantitySelector.value) : 1;
+      addToCart(productId){
+        const quantitySelector = document.querySelector(`.js-quantity-selector-${productId}`);
+        let dropdownValue = quantitySelector? Number(quantitySelector.value) : 1;
 
-    let matchingItem;
-        this.cartItem.forEach(cartItem =>{
-          if(productId === cartItem.productId){
-            matchingItem = cartItem;
-          }
-        })
-        if(matchingItem){
-          matchingItem.quantity += dropdownValue;
-        }else{
-          this.cartItem.push({
-            productId,
-            // productId : productId,
-            quantity : dropdownValue,
-            deliveryOptionId: '1'
-          });
-        }
-        this.saveToStorage();
+        let matchingItem;
+            this.cartItem.forEach(cartItem =>{
+              if(productId === cartItem.productId){
+                matchingItem = cartItem;
+              }
+            })
+            if(matchingItem){
+              matchingItem.quantity += dropdownValue;
+            }else{
+              this.cartItem.push({
+                productId,
+                // productId : productId,
+                quantity : dropdownValue,
+                deliveryOptionId: '1'
+              });
+            }
+            this.saveToStorage();
   };
 
   removeFromCart(productId){
