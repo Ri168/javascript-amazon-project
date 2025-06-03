@@ -40,6 +40,10 @@ products.forEach((products)=>{
           </select>
         </div>
 
+        <div>
+          ${products.extraInfoHtml()}
+        </div>
+
         <div class="product-spacer"></div>
 
         <div class="added-to-cart js-added-message-${products.id}">

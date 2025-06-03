@@ -33,6 +33,24 @@ class Products{
   getPrice(){
     return `$${formatCurrency(this.priceCents)}`;
   }
+  extraInfoHtml(){
+    return '';
+  }
+}
+//creating sub-class clothing
+class Clothing extends Products{
+  sizeChartLink;
+  constructor(productDetails){
+    super(productDetails);
+    this.sizeChartLink= productDetails.sizeChartLink;
+  }
+
+  extraInfoHtml(){
+    return `
+    <a href ="${this.sizeChartLink}" target="_blank">Size Chart
+    </a>`
+  }
+
 }
 
 // using array method to convert each object in an array to classes.
@@ -82,7 +100,7 @@ export const products = [
       "mens"
     ],
     type: "clothing",
-    sizeChartLink: "images/clothing-size-chart.png"
+    sizeChartLink: "images/clothing-size-chart .png"
   },
   {
     id: "54e0eccd-8f36-462b-b68a-8182611d9add",
@@ -206,7 +224,7 @@ export const products = [
       "apparel"
     ],
     type: "clothing",
-    sizeChartLink: "images/clothing-size-chart.png"
+    sizeChartLink: "images/clothing-size-chart .png"
   },
   {
     id: "aad29d11-ea98-41ee-9285-b916638cac4a",
@@ -349,7 +367,7 @@ export const products = [
       "apparel"
     ],
     type: "clothing",
-    sizeChartLink: "images/clothing-size-chart.png"
+    sizeChartLink: "images/clothing-size-chart .png"
   },
   {
     id: "a93a101d-79ef-4cf3-a6cf-6dbe532a1b4a",
@@ -398,7 +416,7 @@ export const products = [
       "mens"
     ],
     type: "clothing",
-    sizeChartLink: "images/clothing-size-chart.png"
+    sizeChartLink: "images/clothing-size-chart .png"
   },
   {
     id: "b86ddc8b-3501-4b17-9889-a3bad6fb585f",
@@ -725,6 +743,9 @@ export const products = [
   }
 ].map((productDetails)=>{
   //new keyword creates an object in class and give access to each property in class.
+  if(productDetails.type=== 'clothing'){
+    return new Clothing(productDetails);
+  }
    return new Products(productDetails);
 });
 // console.log(products);
