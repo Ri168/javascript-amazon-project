@@ -53,6 +53,33 @@ class Clothing extends Products{
 
 }
 
+/*
+//built-in classes in class.
+const date = new Date();
+console.log(date);
+console.log(date.toLocaleTimeString());
+//extra info about this
+console.log(this)
+
+const object2={
+  a:10,
+  b: this.a
+};*/
+
+/*function logThis(){
+  console.log(this);
+}
+logThis();
+logThis.call('Hello!');
+
+this;
+const object3={
+  method: ()=>{
+    console.log(this);
+  }
+}*/
+
+
 // using array method to convert each object in an array to classes.
 //this map method creates a new array consisting of value returned by map method.
 export const products = [
@@ -749,3 +776,4 @@ export const products = [
    return new Products(productDetails);
 });
 // console.log(products);
+
