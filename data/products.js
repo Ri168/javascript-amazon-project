@@ -79,9 +79,30 @@ const object3={
   }
 }*/
 
+export let products = [];
+ 
+export function loadProducts(fun){
+  let xhr= new XMLHttpRequest();
+  xhr.addEventListener('load',()=>{
+    products= JSON.parse(xhr.response).map((productDetails)=>{
+      //new keyword creates an object in class and give access to each property in class.
+      if(productDetails.type=== 'clothing'){
+        return new Clothing(productDetails);
+      }
+      return new Products(productDetails);
+    });
+    fun();
+      });
+       
+  xhr.open('GET','https://supersimplebackend.dev/products')
+  xhr.send();
+}
+
+
 
 // using array method to convert each object in an array to classes.
 //this map method creates a new array consisting of value returned by map method.
+/*
 export const products = [
   {
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
@@ -774,6 +795,4 @@ export const products = [
     return new Clothing(productDetails);
   }
    return new Products(productDetails);
-});
-// console.log(products);
-
+});*/
