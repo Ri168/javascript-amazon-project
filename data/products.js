@@ -91,6 +91,7 @@ export function loadProducts(fun){
       }
       return new Products(productDetails);
     });
+    console.log('load products');
     fun();
       });
        
