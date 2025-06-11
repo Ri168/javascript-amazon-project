@@ -93,6 +93,8 @@ export function loadProductsFetch(){
         return new Products(productDetails);
       });
       console.log('load products');
+  }).catch((error)=>{ //error handling in promises use .catch method of promises and error parameter contains info about error if we need it.
+    console.log('unexpected error.Please try again');
   });
   return promise;
 }
@@ -113,6 +115,10 @@ export function loadProducts(fun){
     console.log('load products');
     fun();
       });
+  //error handling in callbacks
+  xhr.addEventListener('error',(error)=>{
+    console.log('unexpected error.Please try again');
+  })
        
   xhr.open('GET','https://supersimplebackend.dev/products')
   xhr.send();
