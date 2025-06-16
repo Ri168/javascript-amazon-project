@@ -1,9 +1,8 @@
 
 import{cart,removeFromCart, calculateCartQuantity, updateQuantity, updateDeliveryOption} from '../../data/cart.js'; // named export method
-import {deliveryOptions,  getDeliveryOption } from '../../data/deliveryOptions.js';
+import {deliveryOptions,  getDeliveryOption, calculateDeliveryDate } from '../../data/deliveryOptions.js';
 import{products, getProduct} from '../../data/products.js';
 import{formatCurrency} from '../utils/money.js';
-import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js'; // default export method to expoert external library.
 import { renderPaymentSummary } from './paymentSummary.js';
 import { renderCheckoutHeader } from './checkoutHeader.js';
 
@@ -16,21 +15,15 @@ export function renderOrderSummary(){
 
 
       const deliveryOptionId = cartItem.deliveryOptionId;
-      const deliveryOption =  getDeliveryOption(deliveryOptionId);
+      const deliveryOption = getDeliveryOption(deliveryOptionId);
       
       if (!deliveryOption) {
           console.warn(`No delivery option found for id: ${deliveryOptionId}`);
         }
-      
-      const today = dayjs();
-      const deliveryDate = today.add(deliveryOption.deliveryTime,'day');
-      const dateString = deliveryDate.format('dddd, MMMM D');
-
-      
       cartSummaryHTML += `
         <div class="cart-item-container js-cart-container js-cart-item-container-${matchingProduct.id}">
             <div class="delivery-date">
-              Delivery date: ${dateString}
+              Delivery date: ${calculateDeliveryDate(deliveryOption)}
             </div>
 
             <div class="cart-item-details-grid">
@@ -93,7 +86,7 @@ export function renderOrderSummary(){
           // console.log(container);
 
           // container.remove();
-          renderCheckoutHeader;
+          renderCheckoutHeader();
           renderOrderSummary();
           renderPaymentSummary();
         })
@@ -116,7 +109,6 @@ export function renderOrderSummary(){
             const quantityInput= document.querySelector(`.js-quantity-input-${productId}`);
             handleUpdateQuantity(productId,quantityInput);
             renderPaymentSummary();
-            
             });
         });
         
@@ -154,9 +146,6 @@ export function renderOrderSummary(){
         function deliveryOptionsHTML (matchingProduct,cartItem){
           let html =  '';
           deliveryOptions.forEach((deliveryOptions)=>{
-            const today = dayjs();
-            const deliveryDate = today.add(deliveryOptions.deliveryTime,'day');
-            const dateString = deliveryDate.format('dddd, MMMM D');
             const priceString= deliveryOptions.priceCents === 0 
                                 ? 'FREE' 
                                 : `$${formatCurrency(deliveryOptions.priceCents)} -`;
@@ -174,7 +163,7 @@ export function renderOrderSummary(){
                       name="delivery-option-${matchingProduct.id}">  
                     <div>
                       <div class="delivery-option-date">
-                        ${dateString}
+                        ${calculateDeliveryDate(deliveryOptions)}
                       </div>
                       <div class="delivery-option-price">
                         ${priceString} Shipping
