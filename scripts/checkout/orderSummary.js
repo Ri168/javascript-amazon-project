@@ -31,10 +31,10 @@ export function renderOrderSummary(){
                 src="${matchingProduct.image}">
 
               <div class="cart-item-details">
-                <div class="product-name">
+                <div class="product-name js-product-name-${matchingProduct.id}">
                   ${matchingProduct.name}
                 </div>
-                <div class="product-price">
+                <div class="product-price js-product-price-${matchingProduct.id}">
                   ${matchingProduct.getPrice()}
                 </div>
                 <div class="product-quantity js-product-quantity-${matchingProduct.id}">
@@ -143,7 +143,7 @@ export function renderOrderSummary(){
           container.classList.remove('is-editing-quantity');
         }
 
-        function deliveryOptionsHTML (matchingProduct,cartItem){
+        function deliveryOptionsHTML(matchingProduct,cartItem){
           let html =  '';
           deliveryOptions.forEach((deliveryOptions)=>{
             const priceString= deliveryOptions.priceCents === 0 
@@ -155,11 +155,11 @@ export function renderOrderSummary(){
 
 
           html += `
-                <div class="delivery-option js-delivery-option"
+                <div class="delivery-option js-delivery-option js-delivery-option-${matchingProduct.id}-${deliveryOptions.id}"
                   data-product-id= "${matchingProduct.id}" data-delivery-option-id = "${deliveryOptions.id}">
                     <input type="radio"
                       ${isChecked}
-                      class="delivery-option-input"
+                      class="delivery-option-input js-delivery-option-input-${matchingProduct.id}-${deliveryOptions.id}"
                       name="delivery-option-${matchingProduct.id}">  
                     <div>
                       <div class="delivery-option-date">
@@ -179,6 +179,7 @@ export function renderOrderSummary(){
             .forEach(elements =>{
               elements.addEventListener('click',()=>{
                 let {productId,deliveryOptionId} = elements.dataset;
+                
                 updateDeliveryOption(productId, deliveryOptionId);
                 renderOrderSummary(); //calling the same function to re- generating the html by replacing previous html (this technique is called recursion).
                 renderPaymentSummary();

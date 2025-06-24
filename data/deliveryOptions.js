@@ -3,7 +3,7 @@ export const deliveryOptions = [
 {
     id : '1',
     priceCents : 0,
-    deliveryTime: 7 
+    deliveryTime: 9
 },
 {
     id : '2',
@@ -25,6 +25,17 @@ export function getDeliveryOption(deliveryOptionId){
        }
      });
      return deliveryOption || deliveryOptions[0];
+
+}
+
+export function isValidDeliveryOption(deliveryOptionId){
+  let found = false;
+  deliveryOptions.forEach((option)=>{
+    if(option.id=== deliveryOptionId){
+      found=true;
+    }
+  });
+  return found;
 }
 
 export function calculateDeliveryDate(deliveryOption){

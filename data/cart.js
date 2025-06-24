@@ -1,3 +1,4 @@
+import { isValidDeliveryOption } from "./deliveryOptions.js";
 export let cart;
 
 loadFromStorage();
@@ -78,7 +79,13 @@ loadFromStorage();
         matchingProduct= cartItem;
       }
     });
-    matchingProduct.deliveryOptionId = deliveryOptionId;
+     if(!matchingProduct){
+      return;
+     }
+     if(!isValidDeliveryOption(deliveryOptionId)){
+      return;
+     }
+    matchingProduct.deliveryOptionId = deliveryOptionId
     saveToStorage();
   }
 

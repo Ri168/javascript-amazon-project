@@ -43,6 +43,7 @@ describe('test suite: renderOrderSummary',()=>{
       // to check if the products added is displayed or not.
       expect(
         document.querySelectorAll('.js-cart-container').length  ).toEqual(2);
+        
       //to check the quantity of added product is correct or not 
       expect(
         document.querySelector(`.js-product-quantity-${productId1}`).innerText
@@ -50,8 +51,25 @@ describe('test suite: renderOrderSummary',()=>{
       expect(
         document.querySelector(`.js-product-quantity-${productId2}`).innerText
       ).toContain('Quantity: 2');
-  });
 
+      //to check if name of added product is correct or not.
+      expect(
+        document.querySelector(`.js-product-name-${productId1}`).innerText
+      ).toContain('Black and Gray Athletic Cotton Socks - 6 Pairs');
+
+      expect(
+        document.querySelector(`.js-product-name-${productId2}`).innerText
+      ).toContain('Intermediate Size Basketball');
+
+      //to check if price displayed is correct or not.
+      expect(
+        document.querySelector(`.js-product-price-${productId1}`).innerText
+      ).toEqual('$10.90');
+
+      expect(
+        document.querySelector(`.js-product-price-${productId2}`).innerText
+      ).toEqual('$20.95');
+  });
 //testing the behaviour of page
   it('remove a product from cart',()=>{
       document.querySelector(`.js-delete-link-${productId1}`).click();
@@ -70,6 +88,25 @@ describe('test suite: renderOrderSummary',()=>{
       expect(cart.length).toEqual(1);
       expect(cart[0].productId).toEqual(productId2);
   });
+
+  it('update delivery options',()=>{
+    document.querySelector(`.js-delivery-option-${productId1}-${3}`).click();
+    expect(
+      document.querySelector(`.js-delivery-option-input-${productId1}-${3}`).checked
+    ).toEqual(true);
+    expect(cart.length).toEqual(2);
+    expect(cart[0].productId).toEqual(productId1);
+    expect(cart[0].deliveryOptionId).toEqual('3');
+
+    expect(
+      document.querySelector('.js-payment-summary-shipping').innerText
+    ).toEqual('$14.98')
+
+     expect(
+      document.querySelector('.js-payment-summary-total').innerText
+    ).toEqual('$86.55')
+  })
+
   //creating afterEach hook
   afterEach(()=>{
      document.querySelector('.js-test-container').innerHTML='';
