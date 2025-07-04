@@ -4,6 +4,7 @@ import { renderPaymentSummary } from './checkout/paymentSummary.js';
 // import '../../data/backend-practice.js';
 import { loadProductsFetch } from '../data/products.js';
 import { loadCart } from '../data/cart.js';
+import '../data/car.js';
 
 
 async function loadPage(){
