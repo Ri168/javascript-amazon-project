@@ -26,7 +26,6 @@ class Products{
     this.rating = productDetails.rating;
     this.priceCents= productDetails.priceCents
   };
-
   getStarsUrl(){
     return `images/ratings/rating-${this.rating.stars *10}.png`;
   };
@@ -44,13 +43,16 @@ class Clothing extends Products{
     super(productDetails);
     this.sizeChartLink= productDetails.sizeChartLink;
   }
-
   extraInfoHtml(){
     return `
     <a href ="${this.sizeChartLink}" target="_blank">Size Chart
     </a>`
   }
+}
 
+class Appliance extends Products{
+  instructionsLink;
+  warrantyLink;
 }
 
 /*
@@ -123,9 +125,6 @@ export function loadProducts(fun){
   xhr.open('GET','https://supersimplebackend.dev/products')
   xhr.send();
 }
-
-
-
 // using array method to convert each object in an array to classes.
 //this map method creates a new array consisting of value returned by map method.
 /*
@@ -189,7 +188,10 @@ export const products = [
       "toaster",
       "kitchen",
       "appliances"
-    ]
+    ],
+    type : appliance,
+    instructionsLink : images/appliance-instructions.png,
+    warrantyLink : images/appliance-warranty.png
   },
   {
     id: "3ebe75dc-64d2-4137-8860-1f5a963e534b",
